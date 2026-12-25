@@ -1,6 +1,6 @@
 // Aplicația pornește și fără internet. Rețeaua are prioritate, copia locală e rezerva.
 const CACHE = 'mate-v1';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'intrebari.js', 'plan.js', 'manifest.webmanifest', 'plusminus-192.png'];
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'intrebari.js', 'plan.js', 'noi.js', 'noi.json', 'manifest.webmanifest', 'plusminus-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('mate-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

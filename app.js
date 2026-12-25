@@ -1,12 +1,16 @@
 import { TYPES } from './intrebari.js';
 import { answer, choose, dayKey, streak, DONE } from './plan.js';
+import { newTypes, applyMistakes } from './noi.js';
 
 const $ = s => document.querySelector(s), view = $('#view');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const by = Object.fromEntries(TYPES.map(t => [t.id, t]));
-// Ordinea tipurilor noi: câte unul din fiecare capitol, începând cu sistemele.
-const groups = [...new Set(TYPES.map(t => t.cat))].map(c => TYPES.filter(t => t.cat === c).map(t => t.id));
-const ORDER = []; for (let i = 0; ORDER.length < TYPES.length; i++) for (const g of [groups[0], groups[1], groups[2], groups[3]]) if (g[i]) ORDER.push(g[i]);
+let by, groups, ORDER;
+function index() { // ordinea tipurilor noi: câte unul din fiecare capitol, începând cu sistemele
+  by = Object.fromEntries(TYPES.map(t => [t.id, t]));
+  groups = [...new Set(TYPES.map(t => t.cat))].map(c => TYPES.filter(t => t.cat === c).map(t => t.id));
+  ORDER = []; for (let i = 0; ORDER.length < TYPES.length; i++) for (const g of groups) if (g[i]) ORDER.push(g[i]);
+}
+index();
 
 const KEY = 'mate-minte';
 let D; try { D = JSON.parse(localStorage.getItem(KEY)); } catch { /* se ia de la zero */ }
@@ -21,12 +25,12 @@ function home() {
     <p class="big">${did ? 'Ai lucrat azi.' : '5 întrebări, fără foaie.'}</p>
     ${n > 1 ? `<p class="dim">${n} zile la rând</p>` : ''}${due ? `<p class="dim">${plural(due, 'Un tip de greșeală', 'tipuri de greșeli')} de repetat azi</p>` : ''}
     <button class="btn" data-act="start">${did ? 'Încă 5' : 'Începe'}</button></div>
-    ${groups.map(g => { const ok = g.filter(i => D.t[i]?.s >= DONE).length; return `<section><h2>${by[g[0]].cat}</h2>${ok ? `<p class="dim small">${ok} din ${g.length} stăpânite</p>` : ''}<ul>${g.map(i => `<li><span>${esc(by[i].name)}</span>${status(i, today)}</li>`).join('')}</ul></section>`; }).join('')}`;
+    ${groups.map(g => { const ok = g.filter(i => D.t[i]?.s >= DONE).length; return `<section><h2>${esc(by[g[0]].cat)}</h2>${ok ? `<p class="dim small">${ok} din ${g.length} stăpânite</p>` : ''}<ul>${g.map(i => `<li><span>${esc(by[i].name)}</span>${status(i, today)}</li>`).join('')}</ul></section>`; }).join('')}`;
   scrollTo(0, 0);
 }
 function status(id, today) {
   const s = D.t[id]; if (!s) return '<span class="dim small">nou</span>';
-  const l = s.s >= DONE ? 'stăpânit' : s.s === 0 ? 'de reluat' : `corect de ${s.s === 1 ? 'o dată' : s.s + ' ori'}`;
+  const l = s.s >= DONE ? 'stăpânit' : s.s === 0 ? (s.foaie ? 'greșit pe foaie' : 'de reluat') : `corect de ${s.s === 1 ? 'o dată' : s.s + ' ori'}`;
   return `<span class="small ${s.s === 0 ? 'bad' : s.s >= DONE ? 'ok' : 'dim'}">${l}</span>`;
 }
 function start() { run = { list: choose(ORDER, D.t, dayKey()), i: 0, right: 0, wrong: [], again: new Set() }; ask(); }
@@ -61,7 +65,13 @@ function finish() {
 }
 const acts = { start, home: () => { run = null; home(); }, pick: b => choosePick(Number(b.dataset.k)), next: () => { run.i++; run.i < run.list.length ? ask() : finish(); } };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) acts[b.dataset.act](b); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !run && $('.home')) home(); });
-home();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !run && $('.home')) { home(); sync(); } });
+async function sync() { // fără internet merge copia salvată
+  let d; try { d = await (await fetch('noi.json')).json(); } catch { return; }
+  const add = newTypes(d, new Set(Object.keys(by))); if (add.length) { TYPES.push(...add); index(); }
+  const n = applyMistakes(d, D, new Set(Object.keys(by))); if (n) save();
+  if ((n || add.length) && !run && $('[data-act=start]')) home();
+}
+home(); sync();
 navigator.storage?.persist?.();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('Fără mod offline:', e.message));
