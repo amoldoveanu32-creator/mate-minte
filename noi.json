@@ -15,7 +15,12 @@
     { "tip": "radical-delta", "data": "2026-12-26" },
     { "tip": "comb-conditie", "data": "2026-12-26" },
     { "tip": "radicali", "data": "2026-12-26" },
-    { "tip": "modul", "data": "2026-12-26" }
+    { "tip": "modul", "data": "2026-12-26" },
+    { "tip": "dist-nr", "data": "2026-12-28" },
+    { "tip": "simplifica", "data": "2026-12-28" },
+    { "tip": "semn-param", "data": "2026-12-28" },
+    { "tip": "scade-ecuatii", "data": "2026-12-28" },
+    { "tip": "se-rezolva", "data": "2026-12-28" }
   ],
   "tipuri": [
     { "id": "compatibil", "cat": "Sisteme", "name": "Compatibil nu înseamnă soluție unică", "q": [
@@ -53,6 +58,40 @@
       {"ask": "Rezolvă:", "math": "|x − 3| ≤ |x|", "opts": ["x ≥ 3/2", "x ≥ 3", "x ≤ 3/2", "x ≥ 0"], "why": "Ambele părți sunt ≥ 0, deci ridici la pătrat: −6x + 9 ≤ 0. Control: x = 2 merge, x = 1 nu."},
       {"ask": "Rezolvă:", "math": "√|x| ≤ 2", "opts": ["x ∈ [−4, 4]", "x ∈ [0, 4]", "x ∈ [−2, 2]", "x ≤ 4"], "why": "Ridici la pătrat: |x| ≤ 4. Datorită modulului, x poate fi și negativ."},
       {"ask": "Cât e expresia pentru x = −1/2?", "math": "|(x + 2)/x|", "opts": ["3", "−3", "5", "1"], "why": "(−1/2 + 2) : (−1/2) = 3/2 · (−2) = −3, iar modulul lui e 3."}
+    ] },
+    { "id": "dist-nr", "cat": "Calcul", "name": "Număr × paranteză: ambii termeni", "q": [
+      {"ask": "Desfă paranteza:", "math": "7(m − 2)", "opts": ["7m − 14", "7m − 2", "7m + 14", "m − 14"], "why": "7 se înmulțește cu ambii termeni: 7·m și 7·(−2)."},
+      {"ask": "Desfă paranteza:", "math": "5(m + 4)", "opts": ["5m + 20", "5m + 4", "m + 20", "5m + 9"], "why": "5 se înmulțește cu ambii termeni: 5·m și 5·4."},
+      {"ask": "Desfă paranteza:", "math": "3(y + 2z − α)", "opts": ["3y + 6z − 3α", "3y + 6z − α", "3y + 2z − α", "3y + 6z + 3α"], "why": "Sunt trei termeni, deci trei înmulțiri. Ultimul se uită cel mai ușor."},
+      {"ask": "Cât e numărătorul, desfăcut?", "math": "8 · (m − 5)/(m + 1)", "opts": ["8m − 40", "8m − 5", "8m + 40", "m − 40"], "why": "Numărătorul e o paranteză: 8 înmulțește și pe m, și pe −5."},
+      {"ask": "Desfă și redu termenii:", "math": "4(m − 3) + 5", "opts": ["4m − 7", "4m + 2", "4m − 17", "4m + 7"], "why": "4(m − 3) = 4m − 12, apoi −12 + 5 = −7."}
+    ] },
+    { "id": "simplifica", "cat": "Calcul", "name": "Simplifici fracția înainte să înlocuiești", "q": [
+      {"ask": "Simplifică, pentru m ≠ ±5:", "math": "(m − 5)/(m² − 25)", "opts": ["1/(m + 5)", "1/(m − 5)", "m + 5", "1/m + 5"], "why": "m² − 25 = (m − 5)(m + 5), iar m − 5 se simplifică."},
+      {"ask": "Simplifică, pentru m ≠ ±2:", "math": "(m + 2)/(m² − 4)", "opts": ["1/(m − 2)", "1/(m + 2)", "m − 2", "1/m − 2"], "why": "m² − 4 = (m − 2)(m + 2), iar m + 2 se simplifică."},
+      {"ask": "Simplifică, pentru m ≠ 0 și m ≠ 1:", "math": "(m − 1)/(m² − m)", "opts": ["1/m", "1/(m − 1)", "m", "−1/m"], "why": "m² − m = m(m − 1), iar m − 1 se simplifică."},
+      {"ask": "Simplifică, pentru m ≠ ±1:", "math": "(1 − m)/(m² − 1)", "opts": ["−1/(m + 1)", "1/(m + 1)", "−1/(m − 1)", "1/(m − 1)"], "why": "1 − m = −(m − 1), deci după simplificare rămâne un minus."},
+      {"ask": "det A = (m − 4)(m + 1). De ce ai voie să simplifici cu m − 4 la soluția unică?", "opts": ["pentru că m ≠ 4 în acest caz", "pentru că m = 4", "pentru că m > 4", "nu ai voie niciodată"], "why": "Soluție unică înseamnă det A ≠ 0, deci m − 4 ≠ 0."}
+    ] },
+    { "id": "semn-param", "cat": "Sisteme", "name": "Înlocuiești m cu tot cu semn", "q": [
+      {"ask": "Cât e termenul liber −m pentru m = 1?", "opts": ["−1", "1", "0"], "why": "Minusul din fața lui m rămâne: −m = −1."},
+      {"ask": "Cât e termenul liber −m pentru m = −2?", "opts": ["2", "−2", "0"], "why": "−(−2) = 2."},
+      {"ask": "Cum arată ecuația pentru m = −1?", "math": "mx + z = −m", "opts": ["−x + z = 1", "−x + z = −1", "x + z = 1", "x + z = −1"], "why": "Coeficientul lui x devine −1, iar −m devine 1."},
+      {"ask": "Cum arată ecuația pentru m = −2?", "math": "x − my = m + 2", "opts": ["x + 2y = 0", "x − 2y = 0", "x + 2y = 4", "x − 2y = 4"], "why": "−m = 2, iar m + 2 = 0."},
+      {"ask": "Cât e termenul liber pentru m = −3?", "math": "m²", "opts": ["9", "−9", "−6", "6"], "why": "(−3)² = 9, cu plus."}
+    ] },
+    { "id": "scade-ecuatii", "cat": "Sisteme", "name": "Scazi două ecuații, termen cu termen", "q": [
+      {"ask": "Prima minus a doua. Ce obții?", "sys": ["−y + z = 3", "x + z = −2"], "opts": ["−x − y = 5", "y − z = 5", "x − y = 5", "−x − y = 1"], "why": "z − z = 0, −y rămâne, iar x se scade: −x − y = 3 − (−2) = 5."},
+      {"ask": "Prima minus a doua. Ce obții?", "sys": ["x + y = 4", "x − y = −2"], "opts": ["2y = 6", "2y = 2", "0 = 6", "2x = 6"], "why": "y − (−y) = 2y și 4 − (−2) = 6."},
+      {"ask": "Prima minus a doua. Ce obții?", "sys": ["2x + y − z = 5", "x + y + z = 1"], "opts": ["x − 2z = 4", "x = 4", "x + 2z = 4", "x − 2z = 6"], "why": "2x − x = x, y − y = 0, −z − z = −2z, 5 − 1 = 4."},
+      {"ask": "Aduni cele două ecuații. Ce obții?", "sys": ["x + y = 2", "−y + z = 3"], "opts": ["x + z = 5", "x + z = 1", "x + 2y + z = 5", "x − z = 5"], "why": "y − y = 0, deci rămâne x + z = 2 + 3."}
+    ] },
+    { "id": "se-rezolva", "cat": "Sisteme", "name": "„Să se rezolve”: tipul și soluția", "q": [
+      {"ask": "„Să se rezolve, discutând după m.” Ce scrii la cazul cu soluție unică?", "opts": ["SCD și x, y, z în funcție de m", "doar SCD", "doar valorile lui m", "x, y, z pentru un singur m"], "why": "„Să se rezolve” cere și soluția, nu doar tipul."},
+      {"ask": "La m = 2 ai demonstrat că sistemul e incompatibil. Ce mai calculezi acolo?", "opts": ["nimic, S = ∅", "x, y, z cu Cramer", "soluția cu z = α", "încă un Δp"], "why": "Incompatibil înseamnă fără soluții. Soluția se caută la celelalte valori."},
+      {"ask": "Pentru m ≠ 1 sistemul are soluție unică. Cum îl rezolvi?", "opts": ["cu m literă", "cu m = 1", "cu m = 0", "cu z = α"], "why": "Soluția trebuie să meargă pentru orice m ≠ 1, deci m rămâne literă."},
+      {"ask": "La m = 1 obții din ecuații x + z = 4 și x + z = 0. Ce înseamnă?", "opts": ["sistemul e incompatibil", "ai o infinitate de soluții", "x = z", "z = α"], "why": "Aceeași sumă nu poate fi și 4, și 0. Contradicția confirmă că nu există soluții."},
+      {"ask": "La m = 3 sistemul e simplu nedeterminat. Ce mai lipsește?", "opts": ["S scris cu α ∈ ℝ", "nimic", "încă un Δc", "o valoare pentru α"], "why": "Tipul nu ajunge: scrii mulțimea soluțiilor, cu α literă."}
     ] }
   ]
 }
