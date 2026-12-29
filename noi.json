@@ -13,7 +13,7 @@
     { "tip": "varf", "data": "2026-12-26" },
     { "tip": "compatibil", "data": "2026-12-26" },
     { "tip": "radical-delta", "data": "2026-12-26" },
-    { "tip": "comb-conditie", "data": "2026-12-26" },
+    { "tip": "comb-conditie", "data": "2026-12-29" },
     { "tip": "radicali", "data": "2026-12-26" },
     { "tip": "modul", "data": "2026-12-26" },
     { "tip": "alfa-suma", "data": "2026-12-27" },
@@ -31,7 +31,11 @@
     { "tip": "simplifica", "data": "2026-12-28" },
     { "tip": "semn-param", "data": "2026-12-28" },
     { "tip": "scade-ecuatii", "data": "2026-12-28" },
-    { "tip": "se-rezolva", "data": "2026-12-28" }
+    { "tip": "se-rezolva", "data": "2026-12-28" },
+    { "tip": "inecuatie", "data": "2026-12-29" },
+    { "tip": "termen-pierdut", "data": "2026-12-29" },
+    { "tip": "ineq-dubla", "data": "2026-12-29" },
+    { "tip": "control-param", "data": "2026-12-29" }
   ],
   "tipuri": [
     { "id": "compatibil", "cat": "Sisteme", "name": "Compatibil nu înseamnă soluție unică", "q": [
@@ -155,6 +159,25 @@
       {"ask": "x = 1 + α, y = α, z = α. Cum scrii S?", "opts": ["S = {(1 + α, α, α) | α ∈ ℝ}", "S = {(1 + α, α, α)}", "S = (1 + α, α, α)", "S = {1 + α, α, α | α ∈ ℝ}"], "why": "Acolade, triplet și „| α ∈ ℝ”, pentru că α ia orice valoare."},
       {"ask": "dₓ = 12 și d = 4. Cum scrii corect?", "opts": ["x = dₓ/d = 3", "dₓ = 12 = 3", "dₓ = 3", "x = 12 = 3"], "why": "„=” leagă doar lucruri egale: dₓ e 12, iar x e 3."},
       {"ask": "Sistemul e incompatibil. Cum scrii S?", "opts": ["S = ∅", "S = {0}", "S = {(0, 0, 0)}", "S = ℝ"], "why": "Fără soluții înseamnă mulțimea vidă. (0, 0, 0) ar fi o soluție."}
+    ] },
+    { "id": "termen-pierdut", "cat": "Calcul", "name": "Numeri termenii când schimbi semnul", "q": [
+      {"ask": "Scoate x din ecuație:", "math": "5z − 2 = −x", "opts": ["x = −5z + 2", "x = −5z − 2", "x = −5z", "x = 5z − 2"], "why": "Schimbi semnul ambilor termeni: 5z − 2 dă −5z + 2."},
+      {"ask": "Scoate x din ecuație:", "math": "3(z − 4) − m = −x", "opts": ["x = −3(z − 4) + m", "x = −3(z − 4)", "x = −3(z − 4) − m", "x = 3(z − 4) − m"], "why": "Sunt doi termeni în stânga, deci doi și în dreapta. −m devine +m."},
+      {"ask": "x = z + 1. Pune x în ecuație. Ce obții?", "math": "2x + z = 8", "opts": ["3z + 2 = 8", "2z + 2 = 8", "3z + 1 = 8", "2z + 1 = 8"], "why": "2(z + 1) + z = 3z + 2. Nu uita de +z din ecuație."},
+      {"ask": "y = 2z − 3. Pune y în ecuație. Ce obții?", "math": "2y + z = 4", "opts": ["5z − 6 = 4", "4z − 6 = 4", "5z − 3 = 4", "4z − 3 = 4"], "why": "2(2z − 3) + z = 5z − 6. Și termenul +z rămâne."}
+    ] },
+    { "id": "ineq-dubla", "cat": "Ecuații", "name": "Inecuație dublă: toate trei părțile", "q": [
+      {"ask": "Scazi 1 peste tot. Ce obții?", "math": "0 < 1 − m ≤ 1/2", "opts": ["−1 < −m ≤ −1/2", "−1 < −m ≤ 1/2", "0 < −m ≤ −1/2", "1 < −m ≤ 3/2"], "why": "Scazi 1 din toate trei părțile: 1/2 − 1 = −1/2."},
+      {"ask": "Înmulțești cu −1. Ce obții?", "math": "−5 < −m ≤ −2", "opts": ["2 ≤ m < 5", "−5 < m ≤ −2", "5 < m ≤ 2", "2 < m ≤ 5"], "why": "Se schimbă și semnele, și sensul: 5 > m ≥ 2. „≤” rămâne lângă 2."},
+      {"ask": "Rezolvă:", "math": "6 − 3m > 0", "opts": ["m < 2", "m > 2", "m = 2", "m < −2"], "why": "6 > 3m, deci m < 2. Rezolvi inecuația direct, nu ecuația."},
+      {"ask": "Condițiile sunt m ≥ 1/2 și m < 3. Cum le scrii împreună?", "opts": ["1/2 ≤ m < 3", "1/2 ≤ m > 3", "3 < m ≤ 1/2", "m ≥ 1/2 < 3"], "why": "În lanț, semnele merg în aceeași direcție."},
+      {"ask": "Care e mulțimea soluțiilor?", "math": "1 ≤ m < 4", "opts": ["m ∈ [1, 4)", "m ∈ (1, 4]", "m ∈ [1, 4]", "m ∈ (1, 4)"], "why": "„≤” dă capăt închis, „<” dă capăt deschis."}
+    ] },
+    { "id": "control-param", "cat": "Sisteme", "name": "Formula merge la orice m permis?", "q": [
+      {"ask": "Sistemul are soluție unică pentru orice m ≠ 2. Ai găsit z = (m + 1)/m. Ce spui?", "opts": ["e greșit: la m = 0 nu are sens", "e corect", "e greșit: la m = 2 nu are sens", "e corect doar dacă m > 0"], "why": "m = 0 e permis, deci formula trebuie să meargă și acolo."},
+      {"ask": "Soluție unică pentru m ≠ ±1. Care z e imposibil?", "opts": ["3/(m − 2)", "3/(m − 1)", "3/(m + 1)", "3m/(m² − 1)"], "why": "La m = 2 sistemul are soluție, dar 3/(m − 2) nu are sens. Celelalte se strică doar la ±1."},
+      {"ask": "det A = (m − 3)(m + 2). La ce valori are voie să se anuleze numitorul lui x?", "opts": ["doar la 3 și −2", "doar la −3 și 2", "la 0", "la orice m"], "why": "Numitorul din Cramer e det A, deci se anulează doar unde det A = 0."},
+      {"ask": "Ai x în funcție de m, la soluție unică. Care e cel mai rapid control?", "opts": ["pui un m permis în sistem și compari", "refaci tot cu Cramer", "calculezi Δc", "pui m cu det A = 0"], "why": "Alegi o valoare ușoară, de exemplu m = 0 sau m = 2, dacă e permisă."}
     ] }
   ]
 }
